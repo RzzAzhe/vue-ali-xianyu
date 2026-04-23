@@ -115,6 +115,12 @@ export default {
 	},
 	setUserinfo: ({commit}, userinfo) =>{
 		commit('setUserinfo', userinfo)
+	},
+	setAllGoods: ({commit}, goods) => {
+		commit('setAllGoods', goods)
+	},
+	addGoods: ({commit}, goods) => {
+		commit('addGoods', goods)
 	}
 
 }

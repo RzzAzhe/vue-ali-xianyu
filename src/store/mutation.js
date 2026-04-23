@@ -25,7 +25,8 @@ const state = {
 	curindex: 0,
 	fabuinfo: [],
 	show: true,
-	userinfo: {}
+	userinfo: {},
+	allGoods: []
 }
 const mutations = {
 	setShow: (state, bool) =>{
@@ -153,6 +154,13 @@ const mutations = {
 		window.localStorage.setItem('useravatar',userinfo.avatar)
 		state.userinfo = userinfo
 		console.log(state.userinfo)
+	},
+	setAllGoods: (state, goods) => {
+		state.allGoods = goods
+	},
+	addGoods: (state, goods) => {
+		state.allGoods.unshift(goods)
+		console.log('添加商品:', goods)
 	}
 
 }
