@@ -12,16 +12,9 @@ export default {
 		commit('hideNav')
 	},
 	hasLogin: ({ commit }) => {
-		if(window.localStorage.getItem('username') != null && window.localStorage.getItem('password') != null) {
-			commit('hasLogin')
-		}else {
-			console.log('没有登录')
-		}	
+		commit('hasLogin')
 	},
 	noLogin: ({ commit }) => {
-		if(window.localStorage.getItem('username') == null && window.localStorage.getItem('password') == null){
-			commit('noLogin')
-		}
 	},
 	setUsername: ({ commit }, username) => {
 		commit('setUsername', username)
