@@ -90,11 +90,14 @@ export default {
 	}
 	.header{
 		width: 100%;
+		max-width: 1200px;
 		height: 4.5rem;
 		background-color: #ffda44;
 		z-index:10;
 		position: fixed;
 		top:0;
+		left: 50%;
+		transform: translateX(-50%);
 		display: -webkit-flex;
 		display: flex;
 		align-items: center;

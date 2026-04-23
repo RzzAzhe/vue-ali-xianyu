@@ -155,7 +155,10 @@ a{
   z-index: 999;
   position: fixed;
   bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
+  max-width: 1200px;
   border-top: 1px solid #f8f8f8;
   background: #fff;
 }
@@ -214,9 +217,11 @@ a{
   position: fixed;
   z-index: 100;
   top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
   background-color: white;
   animation: enter .5s;
 }
