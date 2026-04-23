@@ -7,31 +7,21 @@
 <!-- tab-container -->
 <mt-tab-container class="container" v-model="selected">
   <mt-tab-container-item class="container-item" id="1">
-    <div class="mt-cell" v-for="data in news" key="data.id" :data-id="data.id" @click="buygood">
-    	<div class="head">
-    		<img :src="data.avatar" class="avatar" alt="">
-    		<div class="info">
-    			<p class="title">{{data.name}}</p>
-    			<p class="time">{{data.time}}</p>
-    		</div>
-    		<span class="price">{{data.price}}</span>
-    	</div>
-    	<div class="imgbox">
-    		<img :src="data.img" class="show" alt="">
-    	</div>
-    	<div class="detail">
-    		<p class="desc">{{data.desc}}</p>
-    	</div>
-    	<div class="bottom">
-    		<div class="addr">{{data.add}}</div>
-    		<div class="kind">{{data.kind}}</div>
-    		<div class="star" v-if="data.star !== '' ">{{data.star}}</div>
-    		<div class="star" v-if="data.num !== '' ">{{data.num}}</div>
-    	</div>
+    <div class="goods-grid">
+      <div class="goods-card" v-for="(data, index) in allGoodsList" :key="data.id || index" :data-id="data.id" :data-index="index" @click="viewDetail(data, index)">
+        <div class="goods-img-box">
+          <img :src="getGoodsImage(data)" class="goods-img" alt="">
+        </div>
+        <div class="goods-info">
+          <p class="goods-title">{{getGoodsTitle(data)}}</p>
+          <p class="goods-price">{{getGoodsPrice(data)}}</p>
+          <p class="goods-desc">{{getGoodsDesc(data)}}</p>
+        </div>
+      </div>
     </div>
     <div class="swiper-box">
     <swiper :options="swiperOption">
-        <swiper-slide v-for="date in recoms">
+        <swiper-slide v-for="(date, index) in recoms" :key="index">
         	<router-link to="/" class="item">
         		<div class="title">{{date.title}}</div>
         		<div class="info">
@@ -43,7 +33,7 @@
         			<span class="produ">{{date.produ}}</span>
         		</div>
         		<div class="imgbox" >
-        			<img class="display"v-for="image in date.images" :src="image.img" alt="">
+        			<img class="display" v-for="(image, imgIndex) in date.images" :key="imgIndex" :src="image.img" alt="">
         		</div>
         		<div class="addr">
         			<p class="destance">距离你{{date.destance}}米</p>
@@ -54,27 +44,17 @@
       </div>
   </mt-tab-container-item>
   <mt-tab-container-item class="container-item" id="2">
-    <div class="mt-cell" v-for="data in nears">
-    	<div class="head">
-    		<img :src="data.avatar" class="avatar" alt="">
-    		<div class="info">
-    			<p class="title">{{data.name}}</p>
-    			<p class="time">{{data.time}}</p>
-    		</div>
-    		<span class="price">{{data.price}}</span>
-    	</div>
-    	<div class="imgbox">
-    		<img :src="data.img" class="show" alt="">
-    	</div>
-    	<div class="detail">
-    		<p class="desc">{{data.desc}}</p>
-    	</div>
-    	<div class="bottom">
-    		<div class="addr">{{data.add}}</div>
-    		<div class="kind">{{data.kind}}</div>
-    		<div class="star" v-if="data.star !== '' ">{{data.star}}</div>
-    		<div class="star" v-if="data.num !== '' ">{{data.num}}</div>
-    	</div>
+    <div class="goods-grid">
+      <div class="goods-card" v-for="(data, index) in nears" :key="index" @click="viewDetail(data, index)">
+        <div class="goods-img-box">
+          <img :src="data.img" class="goods-img" alt="">
+        </div>
+        <div class="goods-info">
+          <p class="goods-title">{{data.name}}</p>
+          <p class="goods-price">{{data.price}}</p>
+          <p class="goods-desc">{{data.desc}}</p>
+        </div>
+      </div>
     </div>
   </mt-tab-container-item>
 </mt-tab-container>
@@ -193,6 +173,12 @@ export default {
 
 		}
 	},
+	computed: {
+		allGoodsList () {
+			const storeGoods = this.$store.state.mutation.allGoods || []
+			return [...storeGoods, ...this.news]
+		}
+	},
 	watch: {
 		selected: function(val) {
 			this.selected = val;
@@ -212,12 +198,54 @@ export default {
 				this.totop = false
 			}
 		},
-		buygood (event) {
-			// let Hub = new Vue()
-			let id = event.currentTarget.dataset.id
-			console.log(this.news[id-1])
-			this.$store.dispatch('setNews', this.news[id-1])
+		getGoodsImage (data) {
+			if (data.imgUrls && data.imgUrls.length > 0) {
+				return data.imgUrls[0]
+			}
+			return data.img || './static/01.png'
+		},
+		getGoodsTitle (data) {
+			return data.title || data.name || '商品'
+		},
+		getGoodsPrice (data) {
+			if (data.price && data.price.startsWith('￥')) {
+				return data.price
+			}
+			return '￥' + (data.price || '0')
+		},
+		getGoodsDesc (data) {
+			const desc = data.desc || ''
+			return desc.length > 20 ? desc.substring(0, 20) + '...' : desc
+		},
+		viewDetail (data, index) {
+			console.log('查看商品详情:', data)
+			const detailData = {
+				id: data.id || index,
+				avatar: data.avatar || './static/1.png',
+				name: data.name || this.$store.state.mutation.username || '用户',
+				time: data.time || '刚刚',
+				price: this.getGoodsPrice(data),
+				img: this.getGoodsImage(data),
+				imgUrls: data.imgUrls,
+				desc: data.desc || data.title || '商品描述',
+				add: data.add || '来自本地',
+				kind: data.kind || '闲置商品',
+				freight: data.freight || '0',
+				primecost: data.primecost,
+				star: data.star || '',
+				num: data.num || ''
+			}
+			this.$store.dispatch('setNews', detailData)
 			this.$router.push({path: '/buy'})
+		},
+		buygood (event) {
+			let id = event.currentTarget.dataset.id
+			let index = event.currentTarget.dataset.index
+			console.log('点击商品:', id, index)
+			const data = this.allGoodsList[index]
+			if (data) {
+				this.viewDetail(data, index)
+			}
 		}
 	},
 	mounted() {
@@ -392,5 +420,63 @@ export default {
 }
 .bottom .star{
 	color: #888;
+}
+
+.goods-grid {
+	display: -webkit-flex;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.goods-card {
+	width: 48%;
+	margin-bottom: 1rem;
+	background-color: #fff;
+	border-radius: .4rem;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.goods-img-box {
+	width: 100%;
+	height: 12rem;
+	overflow: hidden;
+}
+
+.goods-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.goods-info {
+	padding: .6rem .5rem;
+}
+
+.goods-title {
+	font-size: 1.2rem;
+	color: #333;
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	margin-bottom: .3rem;
+}
+
+.goods-price {
+	font-size: 1.4rem;
+	color: #ff5000;
+	font-weight: 700;
+	margin-bottom: .3rem;
+}
+
+.goods-desc {
+	font-size: 1rem;
+	color: #999;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 </style>

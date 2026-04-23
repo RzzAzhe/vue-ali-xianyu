@@ -1,7 +1,7 @@
 <template>
 	<div class="wrap">
 		<div class="head">
-			<div class="back" @click="util.comBack">
+			<div class="back" @click="goBack">
 				<img  src="../assets/images/返回.png" alt="">
 			</div>
 			<div class="title">宝贝详情</div>
@@ -23,8 +23,18 @@
 			<div class="good_desc">
 				<p class="desc">{{news.desc}}</p>
 			</div>
-			<div class="good_img">
-				<img :src="news.img" alt="">
+			<div class="good_images">
+				<div class="good_img" v-if="news.imgUrls && news.imgUrls.length > 0">
+					<img v-for="(img, index) in news.imgUrls" :key="index" :src="img" alt="">
+				</div>
+				<div class="good_img" v-else>
+					<img :src="news.img" alt="">
+				</div>
+			</div>
+			<div class="good_extra" v-if="news.primecost || news.freight">
+				<p class="extra-item" v-if="news.primecost">原价: ￥{{news.primecost}}</p>
+				<p class="extra-item" v-if="news.freight">运费: {{news.freight == '0' ? '包邮' : '￥' + news.freight}}</p>
+				<p class="extra-item" v-if="news.kind">分类: {{news.kind}}</p>
 			</div>
 		</div>
 		<div class="messagebox">
@@ -55,10 +65,11 @@
 </template>
 <script>
 import {mapGetters,mapActions} from 'vuex'
+import util from '../assets/js/util.js'
 export default {
 	data () {
 		return {
-			news: '',
+			news: {},
 			message: '',
 			show: true,
 			isLogin: ''
@@ -66,26 +77,20 @@ export default {
 	},
 	mounted () {
 		this.isLogin = this.$store.state.mutation.isLogin
-		// console.log(this.isLogin)
 		document.documentElement.scrollTop = document.body.scrollTop = 0
-		this.news= this.$store.state.mutation.news
+		this.news = this.$store.state.mutation.news || {}
 		this.show = this.$store.state.mutation.show
+		console.log('商品详情:', this.news)
 	},
 	methods: {
+		goBack () {
+			util.comBack()
+		},
 		msg () {
 
 		},
 		star () {
 			this.show = !this.show
-			// console.log(this.show)
-			// this.$store.dispatch('setShow', this.show)
-			// if(this.show) {
-			// 	this.$store.dispatch('cutLikenum')
-
-			// }else {
-			// 	this.$store.dispatch('setLikenum')
-			// }
-	
 		},
 		buy () {
 			if(this.isLogin){
@@ -175,18 +180,33 @@ export default {
 }
 .good_desc {
 	width: 100%;
+	margin-top: 1rem;
 }
 .desc {
 	font-size: 1.4rem;
 	color: #000;
 	line-height: 1.6;
 }
-.good_img {
+.good_images {
 	width: 100%;
 	margin-top: 1.2rem;
 }
+.good_img {
+	width: 100%;
+}
 .good_img img {
 	width: 100%;
+	margin-bottom: .5rem;
+}
+.good_extra {
+	margin-top: 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid #f0f0f0;
+}
+.extra-item {
+	font-size: 1.2rem;
+	color: #666;
+	margin-bottom: .5rem;
 }
 .messagebox {
 	margin-top: 1rem;

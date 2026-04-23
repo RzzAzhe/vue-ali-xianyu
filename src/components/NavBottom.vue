@@ -36,13 +36,13 @@
               </div>
               <p class="explain">卖闲置</p>
             </div>
-            <div @click="util.toast" class="type">
+            <div @click="handleToast" class="type">
               <div class="image">
                 <img src="../assets/images/房子.png" alt="">
               </div>
               <p class="explain">出租房屋</p>
             </div>
-            <div @click="toast" class="type ">
+            <div @click="handleToast" class="type ">
               <div class="image">
                 <img src="../assets/images/头像.png" alt="">
               </div>
@@ -69,6 +69,7 @@
 </template>
 <script>
 import {mapGetters,mapActions} from 'vuex' 
+import util from '../assets/js/util.js'
   export default {
     data () {
       return {
@@ -131,6 +132,9 @@ import {mapGetters,mapActions} from 'vuex'
       tomy () {
         this.$store.dispatch('setCurindex',4)
         this.$router.push({path: '/my'})
+      },
+      handleToast () {
+        util.toast()
       }
     }
 }

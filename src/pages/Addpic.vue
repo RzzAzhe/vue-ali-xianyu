@@ -240,18 +240,24 @@ import util from '../assets/js/util.js'
       }
        MessageBox.alert('发布成功，去看看吧！').then(action => {
           let obj = {}
+          obj.id = Date.now().toString()
           obj.title = this.title
           obj.desc = this.desc
           obj.imgUrls = this.imgUrls
+          obj.img = this.imgUrls.length > 0 ? this.imgUrls[0] : ''
           obj.price = this.price
           obj.primecost = this.primecost
           obj.freight = this.freight
           obj.del = true
           obj.kind = this.kind
           obj.time = util.formatDate.format(new Date(),'yyyy-MM-dd hh:mm')
+          obj.name = this.$store.state.mutation.username || '用户'
+          obj.avatar = window.localStorage.getItem('useravatar') || './static/1.png'
+          obj.add = '来自本地'
           console.log(obj)
           this.$store.dispatch('setFabunum')
           this.$store.dispatch('setFabuinfo',obj)
+          this.$store.dispatch('addGoods', obj)
           this.$router.push('/my')
           this.$store.dispatch('setCurindex',4)
         });
