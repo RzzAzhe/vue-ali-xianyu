@@ -324,8 +324,10 @@ import util from '../assets/js/util.js'
   box-sizing: border-box;
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
 }
 .addr {
   width: 100%;
@@ -367,8 +369,11 @@ import util from '../assets/js/util.js'
 }
 .footer {
   width: 100%;
+  max-width: 1200px;
   position: fixed;
   bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   height: 5.5rem;
   display: -webkit-flex;
   display: flex;
@@ -594,14 +599,14 @@ import util from '../assets/js/util.js'
 .maskbox{
   display: none;
   width: 100%;
+  max-width: 1200px;
   height: 100%;
   background-color: rgba(0,0,0,.5);
   z-index: 100;
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 .mask{
   width: 100%;
@@ -692,14 +697,14 @@ import util from '../assets/js/util.js'
 .maskbox1 {
   display: none;
   width: 100%;
+  max-width: 1200px;
   height: 100%;
   background-color: #f7f7f7;
   z-index: 100;
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .back img{

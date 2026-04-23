@@ -7,7 +7,7 @@
 			<div class="title">我发布的</div>
 		</div>
 		<div class="block"></div>
-		<div class="thingbox" v-if="show"v-for="(item,index) in fabuinfo" key="item.id">
+		<div class="thingbox" v-if="show" v-for="(item,index) in fabuinfo" :key="`fabu-${item.id || index}`">
 			<div class="username">
 				<img :src="url" alt="">
 				<p class="name">{{username}}</p>
@@ -15,7 +15,7 @@
 			</div>
 			<div class="swiper-box">
 		    <swiper :options="swiperOption">
-		        <swiper-slide class="show" v-for="(date,index) in item.imgUrls">
+		        <swiper-slide class="show" v-for="(date, imgIndex) in item.imgUrls" :key="`slide-${imgIndex}`">
 				<img class="imgbig" :src="date" alt="">
 		        </swiper-slide>
       		</swiper>

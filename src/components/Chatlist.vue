@@ -2,7 +2,7 @@
 <div>
 <div class="chatlist" :class="showBox>0?'popbox':'listbottom'">
         <ul>
-        <div v-for="item in talks">
+        <div v-for="(item, talkIndex) in talks" :key="`talk-${talkIndex}`">
             <li class="user" v-if="item.type==1">
                 <div class="chat-user"><img :src="url"></div>
                 <div class="time"><span><i>{{item.time}}</i>{{name}}</span></div>
@@ -19,14 +19,14 @@
 <div class="block"></div>
 <div class="foot">
     <div class="inputbox">
-        <span class="speaks" v-on:click="util.toast">
+        <span class="speaks" v-on:click="handleToast">
             <img src="../assets/images/录音.png" alt="">
         </span>
         <input id="msg" @keypress.enter="sendMsg" type="text"placeholder="想对Ta说点什么" class="input"  v-model="content"></input>
         <span class="emoj" v-on:click=" showBox=showBox==1?0:1">
             <img src="../assets/images/笑脸.png" alt="">
         </span>
-        <!-- <span class="add" v-if="show" v-on:click="util.toast">
+        <!-- <span class="add" v-if="show" v-on:click="handleToast">
             <img src="../assets/images/添加.png" alt="">
         </span> -->
         <span  class="send" v-on:click="sendMsg">发送</span>
@@ -35,8 +35,8 @@
         <div class="selbox" :class="showBox>0?'show':'hide'">
             <div v-show="showBox==1" class="emojs">
                 <mt-swipe :auto="0" :continuous="false">
-                    <mt-swipe-item v-for="n in Math.ceil(EXPS.length/18)">
-                        <li v-for="(item, index) in getEXP(n,18)">
+                    <mt-swipe-item v-for="n in Math.ceil(EXPS.length/18)" :key="`swipe-${n}`">
+                        <li v-for="(item, index) in getEXP(n,18)" :key="`emoj-${n}-${index}`">
                             <img :src="'static/emotion/'+item.file" alt="" :data="item.code" v-on:click="content+=item.code">
                         </li>
                     </mt-swipe-item>
@@ -177,6 +177,9 @@ export default {
                 content = content.replace(exps[i].reg, '<img src="static/emotion/' + exps[i].file +'"  alt="" />');
             }
             return content;
+        },
+        handleToast () {
+            util.toast()
         }
     }
 }
@@ -305,10 +308,12 @@ export default {
 }
 .foot {
     width: 100%;
+    max-width: 1200px;
     min-height: 4.8rem;
     position: fixed;
     bottom: 0px;
-    left: 0px;
+    left: 50%;
+    transform: translateX(-50%);
     background-color: #ffffff;
     display: -webkit-flex;
     display: flex;

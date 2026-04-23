@@ -8,7 +8,7 @@
 <mt-tab-container class="container" v-model="selected">
   <mt-tab-container-item class="container-item" id="1">
     <div class="goods-grid">
-      <div class="goods-card" v-for="(data, index) in allGoodsList" :key="data.id || index" :data-id="data.id" :data-index="index" @click="viewDetail(data, index)">
+      <div class="goods-card" v-for="(data, index) in allGoodsList" :key="`goods-${index}`" :data-id="data.id" :data-index="index" @click="viewDetail(data, index)">
         <div class="goods-img-box">
           <img :src="getGoodsImage(data)" class="goods-img" alt="">
         </div>
@@ -332,9 +332,10 @@ export default {
 .fixed{
 	position: fixed;
 	top: 45px;
-	left: 0;
-	right: 0;
+	left: 50%;
+	transform: translateX(-50%);
 	width: 100%;
+	max-width: 1200px;
 	z-index: 100;
 }
 .mt-cell{
