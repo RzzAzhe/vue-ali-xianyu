@@ -2,8 +2,8 @@ import getters from './getter.js';
 const state = {
 	isShow: true,
 	isNavShow: true,
-	isLogin: false,
-	username: '',
+	isLogin: true,
+	username: '访客用户',
 	starnum: 0,
 	focusnum: 0,
 	fannum: 0,
@@ -25,7 +25,10 @@ const state = {
 	curindex: 0,
 	fabuinfo: [],
 	show: true,
-	userinfo: {},
+	userinfo: {
+		avatar: './static/1.png',
+		username: '访客用户'
+	},
 	allGoods: []
 }
 const mutations = {

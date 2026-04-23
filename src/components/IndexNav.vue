@@ -426,57 +426,91 @@ export default {
 	display: -webkit-flex;
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
+	justify-content: flex-start;
 	width: 100%;
+	gap: 1.5%;
 }
 
 .goods-card {
-	width: 48%;
-	margin-bottom: 1rem;
+	width: 23.8%;
+	margin-bottom: 1.5rem;
 	background-color: #fff;
-	border-radius: .4rem;
+	border-radius: .5rem;
 	overflow: hidden;
-	box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	cursor: pointer;
+}
+
+.goods-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 1024px) {
+	.goods-card {
+		width: 32%;
+	}
+}
+
+@media (max-width: 768px) {
+	.goods-card {
+		width: 48%;
+	}
 }
 
 .goods-img-box {
 	width: 100%;
-	height: 12rem;
+	height: 14rem;
 	overflow: hidden;
+	background-color: #f5f5f5;
 }
 
 .goods-img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	transition: transform 0.3s ease;
+}
+
+.goods-card:hover .goods-img {
+	transform: scale(1.05);
 }
 
 .goods-info {
-	padding: .6rem .5rem;
+	padding: .8rem;
 }
 
 .goods-title {
-	font-size: 1.2rem;
+	font-size: 1rem;
 	color: #333;
 	font-weight: 500;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	margin-bottom: .3rem;
+	margin-bottom: .5rem;
+	line-height: 1.4;
 }
 
 .goods-price {
-	font-size: 1.4rem;
+	font-size: 1.2rem;
 	color: #ff5000;
 	font-weight: 700;
 	margin-bottom: .3rem;
 }
 
+.goods-price::before {
+	content: '¥';
+	font-size: .9rem;
+	margin-right: 2px;
+}
+
 .goods-desc {
-	font-size: 1rem;
+	font-size: .85rem;
 	color: #999;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+	line-height: 1.3;
 }
 </style>
